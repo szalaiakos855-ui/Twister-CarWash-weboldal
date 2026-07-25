@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Twister Car Wash — Fertőszentmiklós</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F2EEE7;
+    --cream-2:#EAE3D8;
+    --coffee-dark:#33231E;
+    --coffee-dark-2:#241713;
+    --coffee-mid:#6E4F3D;
+    --taupe:#A79684;
+    --gold:#B98B4E;
+    --gold-soft:#D7B989;
+    --ink:#2A211C;
+    --line:#DAD0C1;
+    --white:#FBF9F5;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:500;
+    letter-spacing:0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;max-width:100%;}
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.28em;
+    font-size:0.72rem;
+    color:var(--gold);
+    font-weight:500;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  /* ===== HEADER ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(51,35,30,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(185,139,78,0.25);
+  }
+  .nav{
+    max-width:1180px;margin:0 auto;padding:18px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{
+    color:var(--cream);
+    display:flex;flex-direction:column;line-height:1;
+  }
+  .logo .name{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:600;letter-spacing:0.03em;}
+  .logo .sub{font-size:0.6rem;letter-spacing:0.4em;color:var(--gold-soft);margin-top:3px;text-transform:uppercase;}
+  nav ul{list-style:none;display:flex;gap:34px;}
+  nav ul a{
+    color:var(--cream);font-size:0.86rem;letter-spacing:0.03em;
+    position:relative;padding-bottom:4px;
+  }
+  nav ul a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:1px;
+    background:var(--gold);transition:width 0.3s ease;
+  }
+  nav ul a:hover::after{width:100%;}
+  .nav-cta{
+    display:flex;gap:12px;align-items:center;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 24px;border-radius:2px;
+    font-size:0.82rem;letter-spacing:0.05em;
+    border:1px solid var(--gold);
+    transition:all 0.3s ease;
+    white-space:nowrap;
+  }
+  .btn-gold{background:var(--gold);color:var(--coffee-dark-2);border-color:var(--gold);}
+  .btn-gold:hover{background:transparent;color:var(--gold);}
+  .btn-outline{color:var(--cream);border-color:rgba(255,255,255,0.3);}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+  .menu-toggle{display:none;background:none;border:none;color:var(--cream);font-size:1.6rem;cursor:pointer;}
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;align-items:center;
+    background:radial-gradient(ellipse at 20% -10%, #4A342A 0%, var(--coffee-dark) 45%, var(--coffee-dark-2) 100%);
+    color:var(--cream);
+    padding:140px 0 90px;
+    overflow:hidden;
+  }
+  .hero-swirl{
+    position:absolute;right:-8%;top:50%;transform:translateY(-50%);
+    width:640px;opacity:0.55;pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:2;max-width:640px;}
+  .hero h1{
+    font-size:clamp(2.6rem,5.2vw,4.4rem);
+    font-weight:500;
+    line-height:1.08;
+    margin:20px 0 26px;
+    color:var(--white);
+  }
+  .hero h1 em{font-style:italic;color:var(--gold-soft);}
+  .hero p{
+    font-size:1.05rem;color:#D9CEC2;max-width:480px;margin-bottom:36px;font-weight:300;
+  }
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:52px;}
+  .rating-badge{
+    display:inline-flex;align-items:center;gap:14px;
+    padding:14px 22px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(185,139,78,0.35);
+    border-radius:3px;
+  }
+  .rating-badge .stars{color:var(--gold);letter-spacing:2px;font-size:0.95rem;}
+  .rating-badge .score{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--white);}
+  .rating-badge .meta{font-size:0.78rem;color:var(--taupe);}
+
+  /* ===== MARQUEE STRIP ===== */
+  .strip{
+    background:var(--cream-2);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:16px 0;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .strip-track{display:inline-block;padding-left:100%;animation:marquee 32s linear infinite;}
+  .strip-track span{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;font-size:1.05rem;color:var(--coffee-mid);
+    margin:0 34px;
+  }
+  @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-100%);}}
+
+  /* ===== ABOUT ===== */
+  .about{padding:120px 0;}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+  .about-copy .eyebrow{margin-bottom:16px;display:block;}
+  .about-copy h2{font-size:2.6rem;margin-bottom:24px;color:var(--coffee-dark);}
+  .about-copy p{color:#57493F;margin-bottom:18px;max-width:460px;}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:36px;}
+  .stat{background:var(--cream);padding:26px 20px;}
+  .stat .num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--gold);line-height:1;}
+  .stat .lbl{font-size:0.74rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--coffee-mid);margin-top:8px;}
+  .about-visual{
+    position:relative;aspect-ratio:4/5;background:var(--coffee-dark);
+    border-radius:2px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  }
+  .about-visual svg{width:70%;}
+
+  /* ===== PROGRAMS ===== */
+  .programs{background:var(--coffee-dark);color:var(--cream);padding:120px 0;position:relative;}
+  .programs .eyebrow{color:var(--gold-soft);}
+  .programs-head{max-width:560px;margin-bottom:64px;}
+  .programs-head h2{font-size:2.6rem;color:var(--white);margin-top:16px;}
+  .programs-head p{color:var(--taupe);margin-top:18px;}
+  .prog-list{display:flex;flex-direction:column;}
+  .prog-item{
+    display:grid;grid-template-columns:90px 1fr 200px;align-items:center;
+    padding:30px 0;border-top:1px solid rgba(255,255,255,0.12);
+    gap:24px;
+  }
+  .prog-item:last-child{border-bottom:1px solid rgba(255,255,255,0.12);}
+  .prog-num{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--gold);}
+  .prog-name{font-family:'Cormorant Garamond',serif;font-size:1.7rem;color:var(--white);}
+  .prog-desc{color:var(--taupe);font-size:0.92rem;grid-column:2;margin-top:6px;max-width:480px;}
+  .prog-item{position:relative;}
+  .prog-row-wrap{display:grid;grid-template-columns:90px 1fr 200px;}
+  .prog-time{font-size:0.82rem;color:var(--gold-soft);text-align:right;letter-spacing:0.04em;}
+
+  /* ===== LOCATION ===== */
+  .location{padding:120px 0;}
+  .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);}
+  .loc-info{padding:64px;background:var(--cream);}
+  .loc-info h2{font-size:2.4rem;color:var(--coffee-dark);margin:16px 0 26px;}
+  .loc-line{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line);}
+  .loc-line:last-of-type{border-bottom:1px solid var(--line);margin-bottom:30px;}
+  .loc-line .ic{color:var(--gold);flex-shrink:0;margin-top:2px;}
+  .loc-line .txt strong{display:block;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--coffee-mid);margin-bottom:4px;}
+  .loc-map{min-height:420px;filter:grayscale(0.25) sepia(0.12);}
+  .loc-map iframe{width:100%;height:100%;min-height:420px;border:0;display:block;}
+
+  /* ===== REVIEWS ===== */
+  .reviews{padding:120px 0;background:var(--cream-2);}
+  .reviews-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;flex-wrap:wrap;gap:24px;}
+  .reviews-head h2{font-size:2.6rem;color:var(--coffee-dark);margin-top:16px;}
+  .review-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--line);border:1px solid var(--line);}
+  .review-card{background:var(--white);padding:40px;}
+  .review-card .stars{color:var(--gold);letter-spacing:3px;margin-bottom:18px;font-size:0.95rem;}
+  .review-card p{font-family:'Cormorant Garamond',serif;font-size:1.28rem;font-style:italic;color:var(--ink);line-height:1.5;margin-bottom:24px;}
+  .review-card .who{display:flex;align-items:center;gap:12px;}
+  .avatar{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--coffee-mid);color:var(--white);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Cormorant Garamond',serif;font-size:1rem;
+  }
+  .who .name{font-size:0.88rem;color:var(--coffee-dark);font-weight:500;}
+  .who .meta{font-size:0.75rem;color:var(--taupe);}
+
+  /* ===== CTA ===== */
+  .cta{
+    padding:110px 0;text-align:center;background:var(--coffee-dark-2);color:var(--cream);
+    position:relative;overflow:hidden;
+  }
+  .cta h2{font-size:clamp(2.2rem,4vw,3.2rem);color:var(--white);margin-bottom:22px;}
+  .cta p{color:var(--taupe);max-width:480px;margin:0 auto 40px;}
+  .cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--coffee-dark);color:var(--taupe);padding:64px 0 28px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:60px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,0.1);}
+  .foot-logo .name{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--cream);}
+  .foot-logo p{margin-top:16px;font-size:0.88rem;max-width:280px;}
+  .foot-col h4{font-size:0.74rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--gold-soft);margin-bottom:18px;}
+  .foot-col a,.foot-col p{display:block;font-size:0.9rem;margin-bottom:10px;color:var(--taupe);}
+  .foot-col a:hover{color:var(--gold);}
+  .bottom-bar{display:flex;justify-content:space-between;align-items:center;padding-top:26px;font-size:0.78rem;flex-wrap:wrap;gap:12px;}
+  .social-row{display:flex;gap:14px;}
+  .social-row a{
+    width:34px;height:34px;border:1px solid rgba(255,255,255,0.18);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .social-row a:hover{border-color:var(--gold);color:var(--gold);}
+
+  @media(max-width:900px){
+    nav ul,.nav-cta .btn-outline{display:none;}
+    .about-grid,.loc-grid,.review-cards,.foot-grid{grid-template-columns:1fr;}
+    .about-visual{order:-1;aspect-ratio:16/10;}
+    .prog-row-wrap,.prog-item{grid-template-columns:60px 1fr;}
+    .prog-time{text-align:left;grid-column:2;margin-top:8px;}
+    .loc-info{padding:44px 28px;}
+    .hero-swirl{opacity:0.25;width:420px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="logo">
+      <span class="name">Twister</span>
+      <span class="sub">Car Wash</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="#rolunk">Rólunk</a></li>
+        <li><a href="#programok">Programok</a></li>
+        <li><a href="#helyszin">Helyszín</a></li>
+        <li><a href="#velemenyek">Vélemények</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-outline" href="tel:+36305337948">Hívás</a>
+      <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&destination=Twister+Car+Wash+Ferto%CB%9Bszentmiklo%CC%81s" target="_blank" rel="noopener">Útvonalterv</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <svg class="hero-swirl" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M60 250c0-105 85-190 190-190s190 85 190 190-85 190-190 190" stroke="#B98B4E" stroke-width="1" opacity="0.5"/>
+    <path d="M100 250c0-83 67-150 150-150s150 67 150 150-67 150-150 150-150-67-150-150" stroke="#B98B4E" stroke-width="1" opacity="0.35"/>
+    <path d="M140 250c0-61 49-110 110-110s110 49 110 110-49 110-110 110" stroke="#D7B989" stroke-width="1" opacity="0.6"/>
+    <circle cx="250" cy="250" r="46" stroke="#D7B989" stroke-width="1.2"/>
+    <path d="M250 204c0 0 46 46 46 76a46 46 0 1 1-92 0c0-30 46-76 46-76Z" fill="#B98B4E" opacity="0.85"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Önkiszolgáló autómosó · Fertőszentmiklós</span>
+    <h1>Ragyogó tisztaság,<br><em>bármikor</em> amikor Önnek megfelel.</h1>
+    <p>A Twister Car Wash nyitva éjjel-nappal — több mosóboksz, gondosan karbantartott technika, és valódi figyelem minden egyes autóra.</p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&destination=Twister+Car+Wash+Ferto%CB%9Bszentmiklo%CC%81s" target="_blank" rel="noopener">Útvonaltervezés</a>
+      <a class="btn btn-outline" href="tel:+36305337948">06 30 533 7948</a>
+    </div>
+    <a class="rating-badge" href="https://www.google.com/maps/place/Twister+Car+Wash" target="_blank" rel="noopener">
+      <span class="stars">★★★★★</span>
+      <div>
+        <span class="score">4,6</span>
+      </div>
+      <span class="meta">292 Google-értékelés alapján</span>
+    </a>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-track">
+    <span>Nyitva 0–24</span><span>·</span>
+    <span>Önkiszolgáló mosóboksz</span><span>·</span>
+    <span>Autókozmetika</span><span>·</span>
+    <span>Fertőszentmiklós</span><span>·</span>
+    <span>Nyitva 0–24</span><span>·</span>
+    <span>Önkiszolgáló mosóboksz</span><span>·</span>
+    <span>Autókozmetika</span><span>·</span>
+    <span>Fertőszentmiklós</span><span>·</span>
+  </div>
+</div>
+
+<section class="about" id="rolunk">
+  <div class="wrap about-grid">
+    <div class="about-copy">
+      <span class="eyebrow">Rólunk</span>
+      <h2>Nem csak mosás — <em style="font-style:italic;color:var(--gold);">precizitás.</em></h2>
+      <p>A Twister Car Wash Fertőszentmiklós szívében várja a tisztaságra igényes autósokat. Több önkiszolgáló mosóboksz áll rendelkezésre, így ritkán kell várakozni — akár kora reggel, akár késő este érkezik.</p>
+      <p>Célunk, hogy minden alkalommal ugyanazt a megbízható, alapos eredményt kapja: erős vízlágyítás, csíkmentes öblítés, és egy csapat, amely komolyan veszi a visszajelzéseket.</p>
+      <div class="stat-grid">
+        <div class="stat"><div class="num">0–24</div><div class="lbl">Nyitvatartás</div></div>
+        <div class="stat"><div class="num">4,6</div><div class="lbl">Átlagértékelés</div></div>
+        <div class="stat"><div class="num">292</div><div class="lbl">Google vélemény</div></div>
+        <div class="stat"><div class="num">5</div><div class="lbl">Mosóprogram</div></div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="238" height="238" stroke="#B98B4E" stroke-width="1" opacity="0.4"/>
+        <path d="M40 150c10-40 30-70 80-70s70 30 80 70" stroke="#D7B989" stroke-width="1.2"/>
+        <circle cx="120" cy="80" r="10" fill="#B98B4E"/>
+        <path d="M60 170h140" stroke="#B98B4E" stroke-width="1" opacity="0.5"/>
+        <path d="M70 190h120" stroke="#B98B4E" stroke-width="1" opacity="0.3"/>
+        <path d="M85 210h90" stroke="#B98B4E" stroke-width="1" opacity="0.2"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="programs" id="programok">
+  <div class="wrap">
+    <div class="programs-head">
+      <span class="eyebrow">A folyamat</span>
+      <h2>Öt lépés a makulátlan felületig</h2>
+      <p>A boksz kezelőpaneljén sorban választhatja ki az egyes fokozatokat — pontosan annyi időt vásárolva, amennyire szüksége van.</p>
+    </div>
+    <div class="prog-list">
+      <div class="prog-item">
+        <span class="prog-num">01</span>
+        <div>
+          <div class="prog-name">Előmosás</div>
+          <div class="prog-desc">Magasnyomású öblítés a durvább szennyeződések és sár eltávolítására.</div>
+        </div>
+        <span class="prog-time">Magasnyomás</span>
+      </div>
+      <div class="prog-item">
+        <span class="prog-num">02</span>
+        <div>
+          <div class="prog-name">Habosítás</div>
+          <div class="prog-desc">Sűrű aktív hab bontja fel a szerves szennyeződést és a rovarmaradványt.</div>
+        </div>
+        <span class="prog-time">Aktív hab</span>
+      </div>
+      <div class="prog-item">
+        <span class="prog-num">03</span>
+        <div>
+          <div class="prog-name">Öblítés</div>
+          <div class="prog-desc">Lágyított vízzel történő alapos öblítés a csíkmentes felületért.</div>
+        </div>
+        <span class="prog-time">Vízlágyítás</span>
+      </div>
+      <div class="prog-item">
+        <span class="prog-num">04</span>
+        <div>
+          <div class="prog-name">Viaszolás</div>
+          <div class="prog-desc">Védőréteg felvitele a fényes hatásért és a hosszabb tisztaságért.</div>
+        </div>
+        <span class="prog-time">Fényvédelem</span>
+      </div>
+      <div class="prog-item">
+        <span class="prog-num">05</span>
+        <div>
+          <div class="prog-name">Szárítás</div>
+          <div class="prog-desc">Ozmózisos, csíkmentes szárítás — készen áll az induláshoz.</div>
+        </div>
+        <span class="prog-time">Csíkmentes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="location" id="helyszin">
+  <div class="wrap">
+    <div class="loc-grid">
+      <div class="loc-info">
+        <span class="eyebrow">Helyszín</span>
+        <h2>Találjon ránk könnyen</h2>
+        <div class="loc-line">
+          <span class="ic">📍</span>
+          <div class="txt">
+            <strong>Cím</strong>
+            Fertőszentmiklós, Hrsz.: 1747/88, 9444
+          </div>
+        </div>
+        <div class="loc-line">
+          <span class="ic">🕐</span>
+          <div class="txt">
+            <strong>Nyitvatartás</strong>
+            Minden nap 0–24 órában
+          </div>
+        </div>
+        <div class="loc-line">
+          <span class="ic">☎</span>
+          <div class="txt">
+            <strong>Telefon</strong>
+            <a href="tel:+36305337948">06 30 533 7948</a>
+          </div>
+        </div>
+        <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&destination=Twister+Car+Wash+Ferto%CB%9Bszentmiklo%CC%81s" target="_blank" rel="noopener">Navigálás Google Térképpel</a>
+      </div>
+      <div class="loc-map">
+        <iframe
+          src="https://www.google.com/maps?q=Twister+Car+Wash+Fert%C5%91szentmikl%C3%B3s&output=embed"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="velemenyek">
+  <div class="wrap">
+    <div class="reviews-head">
+      <div>
+        <span class="eyebrow">Vélemények</span>
+        <h2>Amit vendégeink mondanak</h2>
+      </div>
+      <a class="btn btn-outline" style="border-color:var(--coffee-mid);color:var(--coffee-dark);" href="https://www.google.com/maps/place/Twister+Car+Wash" target="_blank" rel="noopener">Összes Google-vélemény →</a>
+    </div>
+    <div class="review-cards">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>„Jól felszerelt önkiszolgáló autómosó. Többféle mosóprogramból lehet választani, a több boksznak köszönhetően nem kell sokat várakozni!”</p>
+        <div class="who">
+          <div class="avatar">T</div>
+          <div>
+            <div class="name">Tamás Németh</div>
+            <div class="meta">Helyi idegenvezető · Google-értékelés</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★☆</div>
+        <p>„Nagyon sajnáljuk, hogy ez történt — mindent megteszünk, hogy a hiba ne ismétlődjön meg. Nagyon sajnálom, várjuk vissza!”</p>
+        <div class="who">
+          <div class="avatar">T</div>
+          <div>
+            <div class="name">Válasz a tulajdonostól</div>
+            <div class="meta">Ügyfélszolgálati visszajelzés</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <span class="eyebrow">Induljon el most</span>
+    <h2 style="margin-top:16px;">Az autója megérdemli.</h2>
+    <p>Nincs szükség előzetes bejelentkezésre — érkezzen, válasszon bokszot, és induljon a mosás.</p>
+    <div class="cta-actions">
+      <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&destination=Twister+Car+Wash+Ferto%CB%9Bszentmiklo%CC%81s" target="_blank" rel="noopener">Útvonaltervezés Google Maps-szel</a>
+      <a class="btn btn-outline" href="tel:+36305337948">Hívás: 06 30 533 7948</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-logo">
+        <div class="name">Twister Car Wash</div>
+        <p>Önkiszolgáló autómosó és autókozmetika Fertőszentmiklóson. Nyitva minden nap, éjjel-nappal.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Elérhetőség</h4>
+        <a href="tel:+36305337948">06 30 533 7948</a>
+        <p>Fertőszentmiklós, Hrsz.: 1747/88, 9444</p>
+      </div>
+      <div class="foot-col">
+        <h4>Kapcsolódás</h4>
+        <a href="https://www.google.com/maps/place/Twister+Car+Wash" target="_blank" rel="noopener">Google Térkép</a>
+        <a href="https://m.facebook.com/Twister-Car-Wash-%C3%B6nkiszolg%C3%A1l%C3%B3-aut%C3%B3mos%C3%B3-%C3%A9s-aut%C3%B3kozmetika-Fert%C5%91szentmikl%C3%B3s-1398863250382169/?locale2=hu_HU" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <span>© 2026 Twister Car Wash — Fertőszentmiklós</span>
+      <div class="social-row">
+        <a href="https://m.facebook.com/Twister-Car-Wash-%C3%B6nkiszolg%C3%A1l%C3%B3-aut%C3%B3mos%C3%B3-%C3%A9s-aut%C3%B3kozmetika-Fert%C5%91szentmikl%C3%B3s-1398863250382169/?locale2=hu_HU" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+        <a href="tel:+36305337948" aria-label="Telefon">☎</a>
+        <a href="https://www.google.com/maps/place/Twister+Car+Wash" target="_blank" rel="noopener" aria-label="Google Térkép">📍</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
